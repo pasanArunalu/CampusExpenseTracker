@@ -1,0 +1,14 @@
+#in this file we put things that we don't need to upload to the github repository.
+
+*.exe 
+#executable files
+
+*.out
+#output files
+
+*.o
+#object files
+
+.vscode/
+#vs code settings
+
