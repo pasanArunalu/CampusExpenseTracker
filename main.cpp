@@ -34,22 +34,14 @@ int main(){
     std::vector<Expense> expenses;
 
     Expense expense1;
-    expense1.description = "Lunch";
-    expense1.amount = 450.00;
-    expense1.category = "Food";
-    expense1.date = "2026-12-23";
-
     Expense expense2;
-    expense2.description = "Bus fare";
-    expense2.amount = 120.00;
-    expense2.category = "Transport";
-    expense2.date = "2026-12-23";
+    expenses.push_back(expense1);
+    expenses.push_back(expense2);
+
 
     double total = 0;
 
-    //expenses.push_back(expense1);
-    //expenses.push_back(expense2);
-
+    
     displayAll(expenses);
   
 
