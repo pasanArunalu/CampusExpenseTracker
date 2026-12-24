@@ -10,6 +10,26 @@ struct Expense{
 
     };
 
+    void display(const Expense& expense){
+        std::cout<<"Description :"<<expense.description<<std::endl;
+        std::cout<<"Amount      :"<<expense.amount<<std::endl;
+        std::cout<<"Category    :"<<expense.category<<std::endl;
+        std::cout<<"Date        :"<<expense.date<<std::endl << std:: endl;
+    };
+
+    void displayAll(const std::vector<Expense> & expenses){
+
+        if(expenses.empty()){
+            std::cout<<"No expense has been recoreded !\n"<<std::endl;
+            return;
+        }
+        for(const Expense& expense: expenses){
+            display(expense);
+
+        }
+
+    };
+
 int main(){
     std::vector<Expense> expenses;
 
@@ -27,21 +47,20 @@ int main(){
 
     double total = 0;
 
-    expenses.push_back(expense1);
-    expenses.push_back(expense2);
+    //expenses.push_back(expense1);
+    //expenses.push_back(expense2);
 
-    for(auto& expense :expenses){
-        std::cout<< "Description :"<< expense.description<<std::endl;
-        std::cout<< "Amount :"<<expense.amount<<std::endl;
-        std::cout<< "Category :"<<expense.category <<std::endl;
-        std::cout<< "Date :"<<expense.date << std::endl << std::endl;
-        total+=expense.amount;
-}
+    displayAll(expenses);
   
 
      std::cout<<"----------Expenses of the Student----------"<<std::endl;
-     std::cout<<expenses[0].description <<" : " <<expenses[0].amount<< std::endl;
-     std::cout<<expenses[1].description <<" : "<<expenses[1].amount<< std::endl;
+
+     for(int i = 0 ; i < expenses.size(); i ++){
+        std::cout<<expenses[i].description<<":" <<expenses[i].amount<<std::endl;
+        total += expenses[i].amount;
+     }
+
+    
      std::cout<<"--------------------------"<<std::endl;
      std::cout<<"Total Expense :"<< total << std::endl;
      std::cout<<"--------------------------"<<std::endl;
